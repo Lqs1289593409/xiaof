@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证书信息</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6fb5'/%3E%3Cpath d='M10 7h12v18l-6-4-6 4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#d7eefb;
+    --paper:#ffffff;
+    --line:#9aa7b4;
+    --ink:#1b1d22;
+    --ink-2:#4a5462;
+    --ink-3:#7c8794;
+    --accent:#1f6fb5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Helvetica Neue",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+  }
+
+  /* ===== 顶部标题 ===== */
+  .topbar{
+    padding:26px 20px 20px;
+    text-align:center;
+  }
+  .topbar h1{
+    margin:0;
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:2px;
+    color:#15171b;
+  }
+  .topbar .src{
+    margin:6px 0 0;
+    font-size:12px;
+    letter-spacing:.4px;
+    color:#7793a8;
+  }
+
+  /* ===== 证书表格 ===== */
+  .sheet{
+    width:100%;
+    max-width:420px;
+    margin:0 auto;
+    padding:0 14px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    background:var(--paper);
+    box-shadow:0 1px 0 rgba(20,50,80,.06);
+  }
+  td{
+    border:1px solid var(--line);
+    padding:11px 12px;
+    font-size:14px;
+    line-height:1.5;
+    vertical-align:middle;
+    word-break:break-word;
+  }
+  td.k{
+    width:43%;
+    text-align:right;
+    color:#2b3038;
+    font-weight:500;
+    letter-spacing:.3px;
+    background:#fdfdfd;
+  }
+  td.v{
+    width:57%;
+    text-align:left;
+    color:#16181d;
+    letter-spacing:.3px;
+  }
+  td.v.mono{
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.6px;
+  }
+  td.v.strong{font-weight:600;letter-spacing:1px}
+
+  /* 照片行 */
+  td.photo-cell{
+    height:150px;
+    text-align:left;
+    padding:12px 12px 12px 16px;
+  }
+  .photo{
+    display:block;
+    width:88px;
+    height:118px;
+    object-fit:cover;
+    object-position:center top;
+    border:1px solid #cfd6dd;
+    background:#fff;
+  }
+
+  /* 可复制的值 */
+  .copy{
+    position:relative;
+    cursor:pointer;
+    border:0;
+    background:none;
+    padding:0;
+    font:inherit;
+    color:inherit;
+    letter-spacing:inherit;
+    text-align:left;
+    display:inline-block;
+    min-height:22px;
+  }
+  .copy::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:1px;
+    background:currentColor;
+    opacity:0;
+    transition:opacity .15s;
+  }
+  .copy:active::after{opacity:.35}
+
+  .tip{
+    max-width:420px;
+    margin:14px auto 0;
+    padding:0 16px;
+    font-size:12px;
+    line-height:1.7;
+    color:#6b8ba1;
+    text-align:center;
+  }
+
+  /* ===== 底部印章区 ===== */
+  .stamp{
+    max-width:420px;
+    margin:22px auto 0;
+    padding:0 14px;
+    display:flex;
+    justify-content:flex-end;
+  }
+  .seal{
+    font-size:12px;
+    line-height:1.7;
+    color:#5c7385;
+    text-align:right;
+  }
+  .seal strong{
+    display:block;
+    font-size:13px;
+    color:#3d5468;
+    letter-spacing:.5px;
+    margin-bottom:2px;
+  }
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:60px;
+    transform:translate(-50%,10px);
+    padding:10px 18px;
+    border-radius:8px;
+    background:rgba(23,32,42,.9);
+    color:#fff;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:10;
+    white-space:nowrap;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:560px){
+    body{padding-top:20px}
+    .sheet,.tip,.stamp{max-width:460px}
+    .topbar{padding-top:34px}
+    table{box-shadow:0 10px 30px rgba(20,60,90,.10)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>证书信息</h1>
+  <p class="src">xf.kaoxue.com</p>
+</header>
+
+<main class="sheet">
+  <table>
+    <colgroup>
+      <col style="width:43%">
+      <col style="width:57%">
+    </colgroup>
+    <tbody>
+      <tr>
+        <td class="k">照片：</td>
+        <td class="photo-cell"><img class="photo" src="assets/photo.jpg" alt="持证人证件照"></td>
+      </tr>
+      <tr><td class="k">姓名：</td><td class="v">刘菁</td></tr>
+      <tr><td class="k">性别：</td><td class="v">男</td></tr>
+      <tr><td class="k">出生日期：</td><td class="v">1999 年 12 月 12 日</td></tr>
+      <tr>
+        <td class="k">证书编号：</td>
+        <td class="v mono"><button class="copy" data-copy="2236003022501147" data-label="证书编号">2236003022501147</button></td>
+      </tr>
+      <tr>
+        <td class="k">身份证号：</td>
+        <td class="v mono"><button class="copy" data-copy="130981199912120011" data-label="身份证号">130981199912120011</button></td>
+      </tr>
+      <tr><td class="k">职业（工种）及等级：</td><td class="v">消防设施操作员五级</td></tr>
+      <tr><td class="k">理论知识考试成绩：</td><td class="v mono">60.0</td></tr>
+      <tr><td class="k">操作技能考核成绩：</td><td class="v mono">75.0</td></tr>
+      <tr><td class="k">评定成绩：</td><td class="v">合格</td></tr>
+      <tr><td class="k">颁证日期：</td><td class="v mono">2022-10-11</td></tr>
+      <tr><td class="k">发证单位：</td><td class="v">消防职业技能鉴定指导中心</td></tr>
+      <tr>
+        <td class="k">证书流水码所属号段：</td>
+        <td class="v mono strong"><button class="copy" data-copy="60651444" data-label="流水码号段">60651444</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="tip">轻点证书编号、身份证号或号段即可复制</p>
+
+  <div class="stamp">
+    <p class="seal">
+      <strong>消防职业技能鉴定指导中心</strong>
+      证书数据以发证机构记录为准
+    </p>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1600);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      var label = btn.getAttribute('data-label') || '内容';
+
+      function done(ok){
+        toast(ok ? '已复制' + label : '复制失败，请长按选择');
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+      } else {
+        done(legacyCopy(text));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
