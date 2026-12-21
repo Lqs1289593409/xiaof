@@ -1,15 +1,468 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<!-- saved from url=(0049)http://xf.kaoxue.com/code!queryQRcodeByCaptcha.do -->
-<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>请输入验证码</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b6cf6'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#16181d;
+    --ink-2:#7b8494;
+    --line:#c7ccd6;
+    --line-soft:#e3e6ec;
+    --primary:#3b6cf6;
+    --primary-press:#2f5bd6;
+    --bg:#f2f3f5;
+    --danger:#e5484d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Helvetica Neue",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+  }
 
-<title>证书信息</title>
-  <style>
-    body{
-      width: 100%;
-      background-image: url("bd0a6014202d25b2cba96815dcb784d6.jpg");
+  /* ===== 手机画布 ===== */
+  .screen{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    background:#fff;
+    padding:25vh 28px 32px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .title{
+    margin:0 0 34px;
+    font-size:27px;
+    font-weight:500;
+    letter-spacing:1px;
+    color:#1b1d22;
+    text-align:center;
+  }
+
+  .form{width:100%;display:flex;flex-direction:column;align-items:center}
+
+  .field-row{
+    display:flex;
+    align-items:stretch;
+    gap:10px;
+    width:100%;
+    max-width:330px;
+  }
+
+  .input-wrap{
+    flex:1 1 auto;
+    min-width:0;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:#fff;
+    transition:border-color .18s ease, box-shadow .18s ease;
+  }
+  .input-wrap:focus-within{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(59,108,246,.12);
+  }
+  .input-wrap.is-error{border-color:var(--danger)}
+
+  #code{
+    display:block;
+    width:100%;
+    height:48px;
+    padding:0 12px;
+    border:0;
+    outline:0;
+    background:transparent;
+    font-family:inherit;
+    font-size:17px;
+    letter-spacing:4px;
+    color:var(--ink);
+    border-radius:2px;
+  }
+  #code::placeholder{
+    color:#b6bcc7;
+    letter-spacing:1px;
+    font-size:16px;
+  }
+
+  .captcha{
+    flex:0 0 100px;
+    position:relative;
+    width:100px;
+    height:50px;
+    padding:0;
+    border:1px solid var(--primary);
+    border-radius:2px;
+    background:#fff;
+    cursor:pointer;
+    overflow:hidden;
+    display:block;
+  }
+  .captcha canvas{display:block;width:100%;height:100%}
+  .captcha:active{opacity:.75}
+  .captcha::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(255,255,255,.85);
+    opacity:0;
+    transition:opacity .15s ease;
+    pointer-events:none;
+  }
+  .captcha.flash::after{opacity:1}
+
+  .hint{
+    width:100%;
+    max-width:330px;
+    margin:8px 0 0;
+    font-size:12px;
+    line-height:18px;
+    color:var(--ink-2);
+    text-align:right;
+  }
+
+  .submit{
+    width:100%;
+    max-width:330px;
+    height:50px;
+    margin-top:44px;
+    border:0;
+    border-radius:999px;
+    background:var(--primary);
+    color:#fff;
+    font-family:inherit;
+    font-size:18px;
+    letter-spacing:6px;
+    text-indent:6px;
+    cursor:pointer;
+    transition:background .15s ease, transform .1s ease;
+  }
+  .submit:active{background:var(--primary-press);transform:scale(.985)}
+  .submit[disabled]{opacity:.65;pointer-events:none}
+  .submit .spinner{
+    display:inline-block;
+    width:18px;height:18px;
+    vertical-align:-3px;
+    border:2px solid rgba(255,255,255,.45);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    text-indent:0;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .foot{
+    margin:auto 0 0;
+    padding-top:40px;
+    font-size:12px;
+    color:#b6bcc7;
+    text-align:center;
+  }
+
+  /* ===== 错误抖动 ===== */
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    18%{transform:translateX(-7px)}
+    36%{transform:translateX(6px)}
+    54%{transform:translateX(-4px)}
+    72%{transform:translateX(3px)}
+    88%{transform:translateX(-1px)}
+  }
+  .shake{animation:shake .42s ease}
+
+  /* ===== 成功态 ===== */
+  .success{
+    position:absolute;
+    inset:0;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .28s ease, visibility .28s;
+  }
+  .success.on{opacity:1;visibility:visible}
+  .success .ring{
+    width:76px;height:76px;
+    border-radius:50%;
+    background:#eaf0ff;
+    display:grid;
+    place-items:center;
+    animation:pop .4s cubic-bezier(.2,.9,.3,1.4) both;
+  }
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .success svg{width:36px;height:36px}
+  .success .ok-t{font-size:19px;font-weight:500;color:#1b1d22;letter-spacing:.5px}
+  .success .ok-s{font-size:13px;color:var(--ink-2);margin-top:-8px}
+  .success .again{
+    margin-top:8px;
+    padding:10px 22px;
+    min-height:44px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .success .again:active{background:#f6f7f9}
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(14% + env(safe-area-inset-bottom,0px));
+    transform:translate(-50%,12px);
+    max-width:80vw;
+    padding:11px 18px;
+    border-radius:10px;
+    background:rgba(22,24,29,.9);
+    color:#fff;
+    font-size:14px;
+    line-height:1.4;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease;
+    z-index:20;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== 桌面端：手机外框 ===== */
+  @media (min-width:560px){
+    body{align-items:center;padding:40px 0}
+    .screen{
+      min-height:0;
+      height:812px;
+      max-width:390px;
+      border-radius:34px;
+      box-shadow:0 24px 60px rgba(20,25,40,.12),0 0 0 1px rgba(20,25,40,.06);
+      overflow:hidden;
+      padding-top:160px;
     }
-  </style>
-</head>
-<body style="background-color:hsl(201, 61%, 91%);">
+    .toast{position:absolute;bottom:90px}
+  }
 
-</body></html>
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+<main class="screen" id="screen">
+  <h1 class="title">请输入验证码</h1>
+
+  <form class="form" id="form" novalidate>
+    <div class="field-row" id="fieldRow">
+      <div class="input-wrap" id="inputWrap">
+        <input id="code" type="text" name="code" inputmode="text" autocomplete="off"
+               autocorrect="off" autocapitalize="off" spellcheck="false"
+               maxlength="4" placeholder="验证码" aria-label="验证码">
+      </div>
+      <button class="captcha" id="captcha" type="button" aria-label="验证码图片，点击刷新">
+        <canvas id="captchaCanvas"></canvas>
+      </button>
+    </div>
+    <p class="hint">看不清？点击图形验证码换一张</p>
+    <button class="submit" id="submit" type="submit">确认</button>
+  </form>
+
+  <p class="foot">如多次失败，请稍后重试或联系管理员</p>
+
+  <section class="success" id="success" aria-live="polite">
+    <div class="ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#3b6cf6" stroke-width="2.4"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12.5l5 5L20 6.5"/>
+      </svg>
+    </div>
+    <div class="ok-t">验证通过</div>
+    <div class="ok-s">正在为你继续…</div>
+    <button class="again" id="again" type="button">重新验证</button>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CHARS = 'abcdefghjkmnpqrstuvwxyz23456789'; // 去掉易混淆的 i l o 0 1
+  var canvas = document.getElementById('captchaCanvas');
+  var captchaBtn = document.getElementById('captcha');
+  var input = document.getElementById('code');
+  var inputWrap = document.getElementById('inputWrap');
+  var form = document.getElementById('form');
+  var submitBtn = document.getElementById('submit');
+  var success = document.getElementById('success');
+  var again = document.getElementById('again');
+  var toastEl = document.getElementById('toast');
+
+  var answer = '';
+  var busy = false;
+  var toastTimer = null;
+
+  /* ---------- 验证码绘制 ---------- */
+  function rand(min, max){ return Math.random() * (max - min) + min; }
+
+  function drawCaptcha(){
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(rect.width || 100, 80);
+    var h = Math.max(rect.height || 50, 40);
+    var dpr = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    // 底色
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+
+    // 干扰线
+    for (var l = 0; l < 3; l++){
+      ctx.beginPath();
+      ctx.moveTo(rand(0, w * .3), rand(4, h - 4));
+      ctx.bezierCurveTo(rand(w * .3, w * .6), rand(0, h), rand(w * .6, w * .85), rand(h, 0), rand(w * .75, w), rand(2, h - 2));
+      ctx.strokeStyle = 'hsla(' + rand(205, 235) + ', 60%, 62%, ' + rand(.28, .5).toFixed(2) + ')';
+      ctx.lineWidth = rand(.6, 1.3);
+      ctx.stroke();
+    }
+
+    // 字符
+    answer = '';
+    var slot = w / 4.6;
+    for (var i = 0; i < 4; i++){
+      var ch = CHARS.charAt(Math.floor(Math.random() * CHARS.length));
+      answer += ch;
+
+      ctx.save();
+      var x = slot * (i + .78) + rand(-2, 2);
+      var y = h / 2 + rand(-3, 3);
+      ctx.translate(x, y);
+      ctx.rotate(rand(-0.3, 0.26));
+      ctx.font = 'italic 600 ' + Math.round(rand(23, 27)) + 'px Georgia, "Times New Roman", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'hsl(' + Math.round(rand(212, 232)) + ', ' + Math.round(rand(62, 80)) + '%, ' + Math.round(rand(34, 46)) + '%)';
+      ctx.fillText(ch, 0, 0);
+      ctx.restore();
+    }
+
+    // 噪点
+    for (var d = 0; d < 34; d++){
+      ctx.beginPath();
+      ctx.arc(rand(0, w), rand(0, h), rand(.4, 1.1), 0, Math.PI * 2);
+      ctx.fillStyle = 'hsla(' + rand(200, 240) + ', 55%, 55%, ' + rand(.2, .55).toFixed(2) + ')';
+      ctx.fill();
+    }
+  }
+
+  function refreshCaptcha(){
+    captchaBtn.classList.add('flash');
+    setTimeout(function(){
+      drawCaptcha();
+      captchaBtn.classList.remove('flash');
+    }, 110);
+  }
+
+  /* ---------- 反馈 ---------- */
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2000);
+  }
+
+  function shake(){
+    form.classList.remove('shake');
+    void form.offsetWidth;
+    form.classList.add('shake');
+    setTimeout(function(){ form.classList.remove('shake'); }, 460);
+  }
+
+  function markError(){
+    inputWrap.classList.add('is-error');
+    setTimeout(function(){ inputWrap.classList.remove('is-error'); }, 1500);
+  }
+
+  /* ---------- 校验 ---------- */
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+
+    var val = input.value.replace(/\s/g, '');
+    if (!val){
+      markError();
+      shake();
+      showToast('请输入验证码');
+      input.focus();
+      return;
+    }
+    if (val.toLowerCase() !== answer.toLowerCase()){
+      markError();
+      shake();
+      showToast('验证码错误，请重新输入');
+      input.value = '';
+      refreshCaptcha();
+      input.focus();
+      return;
+    }
+
+    // 通过
+    busy = true;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner"></span>';
+    setTimeout(function(){
+      success.classList.add('on');
+      busy = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '确认';
+      window.location.href = 'https://lqs1289593409.github.io/xiaof/';
+    }, 700);
+  });
+
+  input.addEventListener('input', function(){
+    input.value = input.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4);
+    inputWrap.classList.remove('is-error');
+  });
+
+  captchaBtn.addEventListener('click', refreshCaptcha);
+
+  again.addEventListener('click', function(){
+    success.classList.remove('on');
+    input.value = '';
+    inputWrap.classList.remove('is-error');
+    refreshCaptcha();
+    setTimeout(function(){ input.focus(); }, 320);
+  });
+
+  /* ---------- 初始化 ---------- */
+  drawCaptcha();
+  window.addEventListener('resize', function(){
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(drawCaptcha, 180);
+  });
+  if (window.matchMedia('(min-width:560px)').matches){
+    input.focus({ preventScroll: true });
+  }
+})();
+</script>
+</body>
+</html>
