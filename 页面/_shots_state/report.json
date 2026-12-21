@@ -1,0 +1,90 @@
+{
+  "src": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\preview-success.html",
+  "url": "file:///C:/Users/%E5%88%98%E9%9D%92%E6%9D%BE/Doubao/chats/2026-12-21/new-chat/%E9%AA%8C%E8%AF%81%E7%A0%81%E9%A1%B5%E9%9D%A2/_shots_state/preview-success.html",
+  "outdir": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "mobile": {
+      "screenshot": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\preview-success_mobile.jpg",
+      "screenshotBytes": 7726,
+      "truncated": false,
+      "structure": {
+        "title": "请输入验证码",
+        "firstH1": "请输入验证码",
+        "viewport": {
+          "w": 492,
+          "h": 704
+        },
+        "fullpage": {
+          "w": 492,
+          "h": 704
+        },
+        "counts": {
+          "section": 1,
+          "h1": 1,
+          "h2": 0,
+          "img": 0,
+          "canvas": 1,
+          "svg": 1,
+          "links": 0,
+          "buttons": 3
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "reportSource": "cdp"
+    }
+  },
+  "engine": "chrome_cli",
+  "chromiumExec": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "engineDegraded": true,
+  "engineDegradedReason": "playwright 未装",
+  "elapsedSec": 3.32,
+  "schemaVersion": 2,
+  "status": "pass",
+  "engineInfo": {
+    "name": "chrome_cli",
+    "degraded": true,
+    "degradedReasons": [
+      "playwright 未装"
+    ]
+  },
+  "input": {
+    "original": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\preview-success.html",
+    "resolvedPath": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\preview-success.html",
+    "baseUrl": "file:///C:/Users/%E5%88%98%E9%9D%92%E6%9D%BE/Doubao/chats/2026-12-21/new-chat/%E9%AA%8C%E8%AF%81%E7%A0%81%E9%A1%B5%E9%9D%A2/_shots_state/preview-success.html",
+    "protocol": "file",
+    "cwd": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat",
+    "mediaMode": {
+      "reducedMotion": true
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "mobile",
+        "path": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\preview-success_mobile.jpg",
+        "size": 7726,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "findings": [],
+  "prioritizedActions": [],
+  "reportPath": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\验证码页面\\_shots_state\\report.json"
+}

@@ -1,0 +1,131 @@
+{
+  "src": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\证书信息页面.html",
+  "url": "file:///C:/Users/%E5%88%98%E9%9D%92%E6%9D%BE/Doubao/chats/2026-12-21/new-chat/%E8%AF%81%E4%B9%A6%E4%BF%A1%E6%81%AF%E9%A1%B5%E9%9D%A2/%E8%AF%81%E4%B9%A6%E4%BF%A1%E6%81%AF%E9%A1%B5%E9%9D%A2.html",
+  "outdir": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots",
+  "include": [
+    "lint",
+    "screenshots",
+    "structure"
+  ],
+  "shots": {
+    "desktop": {
+      "screenshot": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots\\证书信息页面_desktop.jpg",
+      "screenshotBytes": 32512,
+      "truncated": false,
+      "structure": {
+        "title": "证书信息",
+        "firstH1": "证书信息",
+        "viewport": {
+          "w": 1414,
+          "h": 760
+        },
+        "fullpage": {
+          "w": 1414,
+          "h": 972
+        },
+        "counts": {
+          "section": 0,
+          "h1": 1,
+          "h2": 0,
+          "img": 1,
+          "canvas": 0,
+          "svg": 0,
+          "links": 0,
+          "buttons": 3
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "reportSource": "cdp"
+    },
+    "mobile": {
+      "screenshot": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots\\证书信息页面_mobile.jpg",
+      "screenshotBytes": 47316,
+      "truncated": false,
+      "structure": {
+        "title": "证书信息",
+        "firstH1": "证书信息",
+        "viewport": {
+          "w": 492,
+          "h": 704
+        },
+        "fullpage": {
+          "w": 492,
+          "h": 944
+        },
+        "counts": {
+          "section": 0,
+          "h1": 1,
+          "h2": 0,
+          "img": 1,
+          "canvas": 0,
+          "svg": 0,
+          "links": 0,
+          "buttons": 3
+        }
+      },
+      "consoleErrors": [],
+      "consoleWarnings": [],
+      "horizontalOverflow": [],
+      "resourceErrors": [],
+      "reportSource": "cdp"
+    }
+  },
+  "engine": "chrome_cli",
+  "chromiumExec": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "engineDegraded": true,
+  "engineDegradedReason": "playwright 未装",
+  "elapsedSec": 6.6,
+  "schemaVersion": 2,
+  "status": "pass",
+  "engineInfo": {
+    "name": "chrome_cli",
+    "degraded": true,
+    "degradedReasons": [
+      "playwright 未装"
+    ]
+  },
+  "input": {
+    "original": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\证书信息页面.html",
+    "resolvedPath": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\证书信息页面.html",
+    "baseUrl": "file:///C:/Users/%E5%88%98%E9%9D%92%E6%9D%BE/Doubao/chats/2026-12-21/new-chat/%E8%AF%81%E4%B9%A6%E4%BF%A1%E6%81%AF%E9%A1%B5%E9%9D%A2/%E8%AF%81%E4%B9%A6%E4%BF%A1%E6%81%AF%E9%A1%B5%E9%9D%A2.html",
+    "protocol": "file",
+    "cwd": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat",
+    "mediaMode": {
+      "reducedMotion": true
+    }
+  },
+  "artifacts": {
+    "screenshots": [
+      {
+        "viewport": "desktop",
+        "path": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots\\证书信息页面_desktop.jpg",
+        "size": 32512,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      },
+      {
+        "viewport": "mobile",
+        "path": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots\\证书信息页面_mobile.jpg",
+        "size": 47316,
+        "visualCoverage": {
+          "complete": true,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "summary": {
+    "blocker": 0,
+    "error": 0,
+    "warning": 0,
+    "info": 0
+  },
+  "findings": [],
+  "prioritizedActions": [],
+  "reportPath": "C:\\Users\\刘青松\\Doubao\\chats\\2026-12-21\\new-chat\\证书信息页面\\_shots\\report.json"
+}
